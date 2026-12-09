@@ -229,17 +229,11 @@ Alternativ stellen Sie Ihre NuxJS-Applikation als Docker-Dienst ohne externe Vol
 <li><strong>Kommentar-Service</strong>: ein Container, der die Kommentar-Funktion / API umsetzt. Diese Funktionalität müssen Sie als Teil der Projektarbeit selber umsetzen resp. den bestehenden <strong>API-Dienst ausbauen</strong>.
 <strong>Ziel ist, dass Sie Kommentare pro Seite verwalten können</strong>: Dazu muss Ihr Service Kommentare nach einem Identifikator ausliefern können.<br>
 <strong>Beispiel:</strong>
-<ul>
-<li>der GET-Aufruf &quot;<a href="http://api/get-comments?id=produktseite">http://api/get-comments?id=produktseite</a>&quot; liefert Kommentare zu einer Produktseite</li>
-<li>ein POST-Request nach &quot;<a href="http://api/send-comment?id=produktseite">http://api/send-comment?id=produktseite</a>&quot; speichert einen Kommentar zur Produktseite</li>
-</ul>
-</li>
-<li><strong>Mail-Service</strong>: Sie erstellen einen <strong>smtp4dev</strong>-Server, welcher die Feedback-Mails entgegennimmt und welche in der Weboberfläche angesehen werden können. Die Mails werden in einem persistenten Volume gespeichert.
-<ul>
+- der GET-Aufruf &quot;<a href="http://api/get-comments?id=produktseite">http://api/get-comments?id=produktseite</a>&quot; liefert Kommentare zu einer Produktseite
+- ein POST-Request nach &quot;<a href="http://api/send-comment?id=produktseite">http://api/send-comment?id=produktseite</a>&quot; speichert einen Kommentar zur Produktseite</li>
+<li><strong>Mail-Service</strong>: Sie erstellen einen <strong>smtp4dev</strong>-Server, welcher die Feedback-Mails entgegennimmt und welche in der Weboberfläche angesehen werden können. Die Mails werden in einem persistenten Volume gespeichert.</li>
 <li><strong>Datenbank-Service</strong>: <strong>optional</strong>: dieser Container stellt eine PostgreSQL/MySQL-Datenbank zur Verfügung. Diesen Container erstellen wir im Verlauf des Semesters. Das notwendige Datenbank-Schema dazu müssen Sie als Teil der Projektarbeit selber umsetzen. <strong>Sie können auf diesen Dienst verzichten, und die Daten jeweils in einer lokalen sqlite-Datenbank speichern.</strong></li>
 <li><strong>docsify-Container</strong>: Dieser Container stellt die laufende <code>docsify</code>-Dokumentation zur Verfügung, welcher die Dokumentation ausliefert.</li>
-</ul>
-</li>
 </ul>
 </li>
 <li>Sie erstellen die notwendigen Scripte / Compose-Files, um alle Dienste
@@ -259,9 +253,9 @@ und den Kommentar-Service (pro Detailseite) nutzt</li>
 <li>Forms-Container mit dem Forms-API für Mail + DB-Eintrag</li>
 <li>Kommentar-Container mit dem Kommentar-API</li>
 <li>Mail-Container mit dem smtp4dev-Server</li>
-<li>(optional) Datenbank-Container für die PostgreSQL/Maria/MySQL-Datenbank</li>
-<li>Sorgen Sie dafür, dass die notwendigen Daten (z.B. Datenbank) <strong>beim ersten Start Ihrer Applikationen automatisch korrekt erzeugt werden</strong>
+<li>(optional) Datenbank-Container für die PostgreSQL/Maria/MySQL-Datenbank
 <ul>
+<li>Sorgen Sie dafür, dass die notwendigen Daten (z.B. Datenbank) <strong>beim ersten Start Ihrer Applikationen automatisch korrekt erzeugt werden</strong></li>
 <li>Für Postgres-Datenbank: Dazu gehört ein init-Script, welches das Datenbank-Schema beim Erstellen des Containers erzeugt (siehe <a href="https://hub.docker.com/_/postgres/">https://hub.docker.com/_/postgres/</a>, Abschnitt &quot;Initialization Scripts&quot;)</li>
 </ul>
 </li>

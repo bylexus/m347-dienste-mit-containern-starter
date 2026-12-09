@@ -83,17 +83,17 @@ Wir werden im Laufe des Semester die notwendigen Handwerkzeuge kennen lernen.
 Wie oben aufgezeigt ist es Ihre Aufgabe, die fertig umgebaute Applikation abzuliefern. Im Detail heisst dies:
 
 * Sie erstellen die verschiedenen Container-Dienste wie oben gezeigt:
-    * **Frontend-Seiten-Auslieferung**: ein Container, der die statischen Seiten beinhaltet und ausliefert. Dazu verwenden Sie einen einfachen Webserver wie z.B. [Apache HTTP](https://httpd.apache.org/) oder [Nginx](https://nginx.org/).
+  * **Frontend-Seiten-Auslieferung**: ein Container, der die statischen Seiten beinhaltet und ausliefert. Dazu verwenden Sie einen einfachen Webserver wie z.B. [Apache HTTP](https://httpd.apache.org/) oder [Nginx](https://nginx.org/).
      Alternativ stellen Sie Ihre NuxJS-Applikation als Docker-Dienst ohne externe Volumes zur Verfügung.
-    * **Forms/Feedback-Service**: ein Container, der die Feedback-API-Funktionalität umsetzt. **Das Speichern der Kommentare in der Datenbank müssen Sie als Teil der Projektarbeit noch selber umsetzen.**. Als Ausgangslage kann die monolithische Applikation dienen, die Sie umbauen / ergänzen können.
-    * **Kommentar-Service**: ein Container, der die Kommentar-Funktion / API umsetzt. Diese Funktionalität müssen Sie als Teil der Projektarbeit selber umsetzen resp. den bestehenden **API-Dienst ausbauen**.
+  * **Forms/Feedback-Service**: ein Container, der die Feedback-API-Funktionalität umsetzt. **Das Speichern der Kommentare in der Datenbank müssen Sie als Teil der Projektarbeit noch selber umsetzen.**. Als Ausgangslage kann die monolithische Applikation dienen, die Sie umbauen / ergänzen können.
+  * **Kommentar-Service**: ein Container, der die Kommentar-Funktion / API umsetzt. Diese Funktionalität müssen Sie als Teil der Projektarbeit selber umsetzen resp. den bestehenden **API-Dienst ausbauen**.
       **Ziel ist, dass Sie Kommentare pro Seite verwalten können**: Dazu muss Ihr Service Kommentare nach einem Identifikator ausliefern können.<br>
       **Beispiel:**
         - der GET-Aufruf "http://api/get-comments?id=produktseite" liefert Kommentare zu einer Produktseite
         - ein POST-Request nach "http://api/send-comment?id=produktseite" speichert einen Kommentar zur Produktseite
   * **Mail-Service**: Sie erstellen einen **smtp4dev**-Server, welcher die Feedback-Mails entgegennimmt und welche in der Weboberfläche angesehen werden können. Die Mails werden in einem persistenten Volume gespeichert.
-	* **Datenbank-Service**: **optional**: dieser Container stellt eine PostgreSQL/MySQL-Datenbank zur Verfügung. Diesen Container erstellen wir im Verlauf des Semesters. Das notwendige Datenbank-Schema dazu müssen Sie als Teil der Projektarbeit selber umsetzen. **Sie können auf diesen Dienst verzichten, und die Daten jeweils in einer lokalen sqlite-Datenbank speichern.**
-	* **docsify-Container**: Dieser Container stellt die laufende `docsify`-Dokumentation zur Verfügung, welcher die Dokumentation ausliefert.
+  * **Datenbank-Service**: **optional**: dieser Container stellt eine PostgreSQL/MySQL-Datenbank zur Verfügung. Diesen Container erstellen wir im Verlauf des Semesters. Das notwendige Datenbank-Schema dazu müssen Sie als Teil der Projektarbeit selber umsetzen. **Sie können auf diesen Dienst verzichten, und die Daten jeweils in einer lokalen sqlite-Datenbank speichern.**
+  * **docsify-Container**: Dieser Container stellt die laufende `docsify`-Dokumentation zur Verfügung, welcher die Dokumentation ausliefert.
 * Sie erstellen die notwendigen Scripte / Compose-Files, um alle Dienste
 	miteinander zu starten / zu koordinieren
 * Sie liefern den gesamten Code inkl. dazu notwendiger Docker- und Compose-File und Dokumentation als zip-Datei ab.
@@ -112,8 +112,8 @@ Sie geben den **gesamten Code inkl. Dokumentation, Konfiguration und Datenbank-S
   * Kommentar-Container mit dem Kommentar-API
   * Mail-Container mit dem smtp4dev-Server
   * (optional) Datenbank-Container für die PostgreSQL/Maria/MySQL-Datenbank
-  * Sorgen Sie dafür, dass die notwendigen Daten (z.B. Datenbank) **beim ersten Start Ihrer Applikationen automatisch korrekt erzeugt werden**
-	* Für Postgres-Datenbank: Dazu gehört ein init-Script, welches das Datenbank-Schema beim Erstellen des Containers erzeugt (siehe <https://hub.docker.com/_/postgres/>, Abschnitt "Initialization Scripts")
+      * Sorgen Sie dafür, dass die notwendigen Daten (z.B. Datenbank) **beim ersten Start Ihrer Applikationen automatisch korrekt erzeugt werden**
+      * Für Postgres-Datenbank: Dazu gehört ein init-Script, welches das Datenbank-Schema beim Erstellen des Containers erzeugt (siehe <https://hub.docker.com/_/postgres/>, Abschnitt "Initialization Scripts")
   * docsify-Container, der die Dokumentation als Dienst bereitstellt.
 
 Ihr Repository muss alles notwendige liefern, damit ich die Dienste starten kann.
